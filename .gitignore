@@ -30,3 +30,8 @@ dist
 
 # build metadata
 build-info.json
+.env
+.env.local
+ipfs-upload.config.json
+packages/nextjs/out
+packages/nextjs/.next

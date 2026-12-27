@@ -18,7 +18,7 @@ export const DEFAULT_ALCHEMY_API_KEY = "alch_POFG1pxL3l8M1WB7WHNS-";
 const scaffoldConfig = {
   // The networks on which your DApp is live
   targetNetworks: [
-    chains.foundry
+    chains.base
   ],
   // The interval (in ms) at which your front-end polls the RPC servers for new data.
   // It also sets how often a contract that was not found is checked again, on every network.
@@ -32,8 +32,7 @@ const scaffoldConfig = {
   // If you want to use a different RPC for a specific network, you can add it here.
   // The key is the chain ID, and the value is the HTTP RPC URL
   rpcOverrides: {
-    // Example:
-    // [chains.mainnet.id]: "https://mainnet.rpc.buidlguidl.com",
+    [chains.base.id]: process.env.NEXT_PUBLIC_BASE_RPC || `https://base-mainnet.g.alchemy.com/v2/${process.env.NEXT_PUBLIC_ALCHEMY_API_KEY || ""}`,
   },
   // This is ours WalletConnect's default project ID.
   // You can get your own at https://cloud.walletconnect.com
