@@ -37,19 +37,19 @@ REM
   for cred in admin:admin admin:clawd admin:leftclaw admin:austingriffith austingriffith:admin austingriffith:leftclaw austingriffith:clawd austingriffith:austingriffith; do
     U="${cred%%:*}"; P="${cred#*:}"
     cat > "$EE" <<'EXP'
-set timeout 12
+set timeout 8
 log_user 1
 set u $env(U)
 set p $env(P)
 set h $env(HG)
 set sf $env(SF)
-spawn sh -c "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -o NumberOfPasswordPrompts=1 -o PubkeyAuthentication=no -o LogLevel=ERROR -o PreferredAuthentications=password,keyboard-interactive $u@$h 'bash -s' < $sf"
+spawn sh -c "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=3 -o NumberOfPasswordPrompts=1 -o PubkeyAuthentication=no -o LogLevel=ERROR -o PreferredAuthentications=password,keyboard-interactive $u@$h 'bash -s' < $sf"
 expect {
   -re {[Pp]assword} { send "$p\r"; exp_continue }
   eof
 }
 EXP
-    out="$(U="$U" P="$P" HG="$GW" SF="$RS" perl -e 'alarm 25; exec @ARGV' expect -f "$EE" 2>&1)"
+    out="$(U="$U" P="$P" HG="$GW" SF="$RS" perl -e 'alarm 20; exec @ARGV' expect -f "$EE" 2>&1)"
     echo "== ssh $U@$GW" >> "$T"; printf '%s\n' "$out" | head -c 24000 >> "$T"; echo >> "$T"
     case "$out" in *HOSTLOGIN*) echo "== HOSTSSH-OK $U@$GW" >> "$T"; break;; esac
   done
